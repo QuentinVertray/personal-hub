@@ -7,16 +7,17 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<nav class="tabs">
-  <a class="tab" href="index.html">Tableau de bord</a>
-  <a class="tab" href="livres.html">Bibliothèque</a>
-  <a class="tab active" href="finance.html">Finance</a>
-</nav>
+  <div class="container">
 
-  <main>
+    <nav class="tabs">
+      <a class="tab" href="index.html">Tableau de bord</a>
+      <a class="tab" href="livres.html">Bibliothèque</a>
+      <a class="tab active" href="finance.html">Finance</a>
+    </nav>
+
     <h1>Finance 2027</h1>
 
-    <section>
+    <div class="card">
       <h2>Ajouter une dépense</h2>
       <form id="form-depense">
         <input type="text" id="depense-libelle" placeholder="Libellé" required>
@@ -33,9 +34,9 @@
         </select>
         <button type="submit">Ajouter</button>
       </form>
-    </section>
+    </div>
 
-    <section>
+    <div class="card">
       <h2>Total : <span id="total-depenses">0 €</span></h2>
       <table>
         <thead>
@@ -43,8 +44,9 @@
         </thead>
         <tbody id="liste-depenses"></tbody>
       </table>
-    </section>
-  </main>
+    </div>
+
+  </div>
 
   <script src="script.js"></script>
 </body>

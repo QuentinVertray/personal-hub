@@ -3,33 +3,33 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mon hub</title>
+  <title>Hub</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <nav class="menu">
-    <a href="index.html" class="actif">Accueil</a>
-    <a href="livres.html">Livres</a>
-    <a href="finance.html">Finance</a>
-  </nav>
+  <header>
+    <h1>Mon hub</h1>
+    <nav class="onglets">
+      <a href="index.html" class="actif">Accueil</a>
+      <a href="livres.html">Livres</a>
+      <a href="finance.html">Finance</a>
+    </nav>
+  </header>
 
   <main>
-    <h1>Accueil</h1>
-
     <section class="stats">
-      <div class="carte"><span id="stat-livres">0</span><p>Livres lus en 2027</p></div>
-      <div class="carte"><span id="stat-pages">0</span><p>Pages lues</p></div>
-      <div class="carte"><span id="stat-depense-livres">0 €</span><p>Dépensé en livres</p></div>
-      <div class="carte"><span id="stat-depense-mois">0 €</span><p>Dépenses ce mois-ci</p></div>
+      <div class="carte"><span id="nb-livres">0</span><p>livres lus</p></div>
+      <div class="carte"><span id="nb-pages">0</span><p>pages lues</p></div>
+      <div class="carte"><span id="total-livres">0 €</span><p>dépensé en livres</p></div>
     </section>
 
-    <section>
+    <section class="todo">
       <h2>To-do</h2>
       <form id="form-todo">
         <input type="text" id="todo-texte" placeholder="Nouvelle tâche" required>
         <button type="submit">Ajouter</button>
       </form>
-      <ul id="liste-todo" class="liste"></ul>
+      <ul id="liste-todo"></ul>
     </section>
   </main>
 

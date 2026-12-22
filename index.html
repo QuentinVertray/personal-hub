@@ -3,36 +3,52 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hub</title>
+  <title>Mon hub</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <h1>Mon hub</h1>
-    <nav class="onglets">
-      <a href="index.html" class="actif">Accueil</a>
-      <a href="livres.html">Livres</a>
-      <a href="finance.html">Finance</a>
+  <div class="container">
+
+    <div class="date-label" id="date-jour"></div>
+    <h1>Mon Bookshelf 2027</h1>
+    <p class="subtitle" id="salutation"></p>
+    <p class="quote">Un peu de lumière, une tasse de thé, et une histoire qu'on ne veut pas finir.</p>
+
+    <nav class="tabs">
+      <a class="tab active" href="index.html">Tableau de bord</a>
+      <a class="tab" href="livres.html">Bibliothèque</a>
+      <a class="tab" href="finance.html">Finance</a>
     </nav>
-  </header>
 
-  <main>
-    <section class="stats">
-      <div class="carte"><span id="nb-livres">0</span><p>livres lus</p></div>
-      <div class="carte"><span id="nb-pages">0</span><p>pages lues</p></div>
-      <div class="carte"><span id="total-livres">0 €</span><p>dépensé en livres</p></div>
-    </section>
+    <div class="card">
+      <h2>Ton objectif 2027</h2>
+      <p>Pourcentage atteint : <strong id="pct-objectif">0 %</strong></p>
+    </div>
 
-    <section class="todo">
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-value" id="stat-livres">0</div>
+        <div class="stat-label">Livres terminés</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value" id="stat-pages">0</div>
+        <div class="stat-label">Pages lues</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value" id="stat-depense">0 €</div>
+        <div class="stat-label">Dépensé en livres</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:20px">
       <h2>To-do</h2>
-      <form id="form-todo">
-        <input type="text" id="todo-texte" placeholder="Nouvelle tâche" required>
-        <button type="submit">Ajouter</button>
-      </form>
-      <ul id="liste-todo"></ul>
-    </section>
-  </main>
+      <input id="todo-input" placeholder="Nouvelle tâche">
+      <button id="todo-add">Ajouter</button>
+      <ul class="todo-list" id="todo-liste"></ul>
+    </div>
 
-  <script src="script.js"></script>
+  </div>
+
+  <script src="accueil.js"></script>
 </body>
 </html>

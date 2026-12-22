@@ -1,54 +1,560 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mon hub</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#071316">
+<title>BookOrbit · Tableau de bord</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<style>
+/* ==========================================================
+   1. THÈME (variables CSS) — modifie ici les couleurs
+   ========================================================== */
+:root{
+  --accent:#19d3b0;
+  --accent-2:#0fa98d;
+  --accent-ink:#04201b;
+  --bg:#050d10;
+  --bg-grad:radial-gradient(1200px 600px at 70% -10%, #0b2a2c 0%, transparent 60%),
+            radial-gradient(900px 500px at 10% 0%, #0a1d2b 0%, transparent 55%), #050d10;
+  --surface:rgba(10,24,27,.72);
+  --surface-2:rgba(18,40,44,.8);
+  --surface-solid:#0b1a1d;
+  --border:rgba(25,211,176,.28);
+  --border-soft:rgba(255,255,255,.08);
+  --text:#eaf6f4;
+  --text-dim:#9bb3b0;
+  --text-faint:#6b8582;
+  --shadow:0 10px 30px rgba(0,0,0,.45);
+  --radius:20px;
+  --radius-s:12px;
+  --side-w:280px;
+  --font:'Inter',-apple-system,BlinkMacSystemFont,'SF Pro Text',sans-serif;
+}
+[data-theme="light"]{
+  --accent:#0aa58a;
+  --accent-2:#088a74;
+  --accent-ink:#ffffff;
+  --bg:#eef4f3;
+  --bg-grad:radial-gradient(1000px 500px at 80% -10%, #d3efe8 0%, transparent 60%), #eef4f3;
+  --surface:rgba(255,255,255,.85);
+  --surface-2:rgba(240,248,246,.95);
+  --surface-solid:#ffffff;
+  --border:rgba(10,165,138,.35);
+  --border-soft:rgba(0,0,0,.08);
+  --text:#10201e;
+  --text-dim:#51676463;
+  --text-dim:#506664;
+  --text-faint:#8aa09d;
+  --shadow:0 10px 28px rgba(20,60,55,.15);
+}
+
+/* ==========================================================
+   2. BASE
+   ========================================================== */
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:var(--font);background:var(--bg-grad);background-attachment:fixed;color:var(--text);
+  font-size:15px;line-height:1.4;overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input{font:inherit;color:inherit}
+.num{font-variant-numeric:tabular-nums}
+svg.lucide{width:18px;height:18px;stroke-width:2}
+
+.app{display:grid;grid-template-columns:var(--side-w) 1fr;height:100vh;height:100dvh;gap:0;padding:14px;gap:14px}
+
+/* ---------- Barre latérale ---------- */
+.sidebar{background:var(--surface);border:1px solid var(--border-soft);border-radius:var(--radius);
+  display:flex;flex-direction:column;overflow:hidden;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;justify-content:space-between;padding:18px 18px 14px;
+  border-bottom:1px solid var(--border-soft);font-size:26px;font-weight:800;letter-spacing:-.5px}
+.brand b{color:var(--accent)}
+.side-scroll{flex:1;overflow-y:auto;padding:10px 10px}
+.nav-item{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 12px;border-radius:10px;
+  color:var(--text);font-weight:500;text-align:left}
+.nav-item .count{margin-left:auto;color:var(--accent);font-variant-numeric:tabular-nums}
+.nav-item:active{background:var(--surface-2)}
+.nav-item.active{background:rgba(25,211,176,.12);color:var(--accent);box-shadow:inset 3px 0 0 var(--accent);font-weight:700}
+.nav-search kbd{margin-left:auto;font-size:11px;padding:3px 7px;border:1px solid var(--border-soft);border-radius:6px;color:var(--text-dim)}
+.nav-group{margin-top:10px;padding-top:10px;border-top:1px solid var(--border-soft)}
+.nav-title{display:flex;align-items:center;justify-content:space-between;padding:6px 12px;font-size:12.5px;
+  font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.side-foot{border-top:1px solid var(--border-soft);padding:10px;display:flex;justify-content:space-between;align-items:center}
+.circ{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--border-soft)}
+.circ:active{background:var(--surface-2)}
+.circ.user{background:rgba(25,211,176,.18);border-color:var(--accent);color:var(--accent);font-weight:800}
+.side-ver{padding:10px 16px;border-top:1px solid var(--border-soft);font-size:13px;color:var(--text-dim);display:flex;gap:10px;align-items:center}
+
+/* ---------- Contenu ---------- */
+.main{overflow-y:auto;overflow-x:hidden;border-radius:var(--radius);padding:6px 10px 40px;-webkit-overflow-scrolling:touch}
+.demo-note{color:var(--text-dim);font-size:15px;padding:10px 4px 14px}
+.head{display:flex;align-items:center;gap:14px;margin-bottom:16px;flex-wrap:wrap}
+.head-ico{width:54px;height:54px;border-radius:14px;border:1px solid var(--border);display:grid;place-items:center;
+  background:rgba(25,211,176,.1);color:var(--accent)}
+.head-ico svg{width:26px;height:26px}
+.head .eyebrow{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--text-dim)}
+.head h1{font-size:26px;font-weight:800;letter-spacing:-.5px}
+.head h1 span{color:var(--accent)}
+.head-actions{margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.searchbox{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border-soft);
+  border-radius:12px;padding:0 12px;height:44px;min-width:230px}
+.searchbox input{background:none;border:0;outline:0;flex:1;min-width:0}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;
+  border:1px solid var(--border-soft);background:var(--surface);font-weight:600}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:transparent;font-weight:700}
+.btn.sm{min-height:38px;padding:0 14px}
+
+/* ---------- Grille de cartes ---------- */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;
+  box-shadow:var(--shadow);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);min-width:0}
+.card.span2{grid-column:span 2}
+.card.span3{grid-column:span 3}
+.card-h{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:700;margin-bottom:14px}
+.card-h svg{color:var(--accent)}
+.card-h .right{margin-left:auto;font-size:14px;font-weight:600;color:var(--text);display:flex;align-items:center;gap:6px}
+.card-h .right.link{cursor:pointer}
+.card-h .right.dim{color:var(--text-dim);font-weight:500}
+
+/* ---------- Couvertures ---------- */
+.cover{position:relative;aspect-ratio:2/3;border-radius:6px;overflow:hidden;box-shadow:0 6px 16px rgba(0,0,0,.5);
+  background:#123;flex:none}
+.cover svg.art{width:100%;height:100%;display:block}
+.cover .fmt{position:absolute;top:6px;left:6px;font-size:10px;font-weight:800;letter-spacing:.05em;padding:2px 6px;
+  border-radius:5px;background:rgba(5,13,16,.78);color:#fff;border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(4px)}
+.cover .bar{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(0,0,0,.55)}
+.cover .bar i{display:block;height:100%;background:var(--accent)}
+
+/* ---------- Lecture en cours (hero) ---------- */
+.reading-hero{display:flex;gap:18px}
+.reading-hero .cover{width:128px}
+.rh-info{flex:1;min-width:0;display:flex;flex-direction:column}
+.rh-info h3{font-size:22px;font-weight:800;letter-spacing:-.3px}
+.rh-info .author{color:var(--text-dim);margin-top:2px}
+.rh-stat{margin-top:auto;font-size:18px;font-weight:800}
+.rh-stat small{font-size:14px;color:var(--text-dim);font-weight:500;margin-left:6px}
+.progress{height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin:8px 0 12px}
+[data-theme="light"] .progress{background:rgba(0,0,0,.08)}
+.progress i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .4s}
+.pager{display:flex;align-items:center;gap:8px;margin-left:auto;font-size:14px;color:var(--text-dim);font-weight:500}
+.pager button{width:34px;height:34px;border-radius:8px;display:grid;place-items:center}
+.pager button:active{background:var(--surface-2)}
+
+/* ---------- Citation ---------- */
+.card.quote{background:linear-gradient(160deg,rgba(25,211,176,.14),var(--surface) 60%)}
+.quote-t{font-family:Georgia,'Times New Roman',serif;font-size:15.5px;line-height:1.5;color:var(--text)}
+.quote-src{display:flex;gap:12px;align-items:center;margin-top:14px}
+.quote-src .cover{width:34px;border-radius:3px}
+.quote-src b{display:block}
+.quote-src span{font-size:13px;color:var(--text-dim);text-transform:uppercase}
+
+/* ---------- Série (heatmap) ---------- */
+.streak-n{font-size:40px;font-weight:800;line-height:1}
+.streak-n small{font-size:16px;font-weight:600;margin-left:6px}
+.streak-top{display:flex;justify-content:space-between;align-items:flex-end;margin:6px 0 10px;color:var(--text-dim)}
+.heat{display:grid;grid-template-columns:repeat(20,1fr);gap:4px}
+.heat i{aspect-ratio:1;border-radius:4px;background:rgba(255,255,255,.07)}
+[data-theme="light"] .heat i{background:rgba(0,0,0,.07)}
+.heat i.l1{background:rgba(25,211,176,.35)}
+.heat i.l2{background:rgba(25,211,176,.65)}
+.heat i.l3{background:var(--accent)}
+.heat i.today{outline:2px solid var(--text)}
+
+/* ---------- KPI ---------- */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:16px}
+.kpi{background:var(--surface);border:1px solid var(--border-soft);border-radius:16px;padding:16px;min-width:0}
+.kpi .lab{display:flex;align-items:center;gap:8px;color:var(--text-dim);font-size:13px;font-weight:600}
+.kpi .lab svg{color:var(--accent);width:16px;height:16px}
+.kpi .val{font-size:28px;font-weight:800;margin-top:8px;font-variant-numeric:tabular-nums}
+.kpi .sub{font-size:12.5px;color:var(--text-faint);margin-top:2px}
+.kpi .progress{height:6px;margin:10px 0 0}
+
+/* ---------- Auteurs ---------- */
+.avatars{display:flex;gap:10px;margin-bottom:10px}
+.avatar{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;
+  border:2px solid transparent;font-size:15px}
+.avatar.sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--surface-solid)}
+.mini-row{display:flex;gap:8px;margin-top:10px}
+.mini-row .cover{flex:1;border-radius:4px}
+
+/* ---------- Défi ---------- */
+.defi-row{display:flex;gap:12px}
+.defi-row .cover{flex:1;border-radius:4px}
+
+/* ---------- Séries ---------- */
+.card.series{background:var(--surface-2)}
+.series-body{display:flex;gap:16px}
+.series-body .cover{width:120px}
+.series-info h3{font-size:22px;font-weight:800}
+.series-info p{color:var(--text-dim);margin-top:2px}
+.series-thumbs{display:flex;gap:8px;margin:14px 0}
+.series-thumbs .cover{width:48px;border-radius:3px}
+
+/* ---------- Rails horizontaux ---------- */
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:6px;-webkit-overflow-scrolling:touch;
+  scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail .item{flex:none;width:clamp(118px,13vw,158px);scroll-snap-align:start;position:relative;cursor:pointer}
+.rail .item .cover{width:100%}
+.rail .item:active{transform:scale(.97)}
+.rail.audio .item .cover{aspect-ratio:1/1}
+.item .meta{margin-top:8px;font-size:13px;line-height:1.25}
+.item .meta b{display:block;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .meta span{color:var(--text-dim);font-size:12px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .quick{position:absolute;right:6px;top:calc(100% * 0 + 6px);width:34px;height:34px;border-radius:50%;
+  background:rgba(5,13,16,.8);display:grid;place-items:center;border:1px solid rgba(255,255,255,.2);color:#fff}
+.item .quick svg{width:16px;height:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+
+/* ---------- État vide ---------- */
+.empty{display:grid;place-items:center;text-align:center;padding:30px 10px;color:var(--text-dim);gap:10px}
+.empty .ico{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:rgba(25,211,176,.1);
+  border:1px dashed var(--border);color:var(--accent)}
+.empty .ico svg{width:32px;height:32px}
+.empty h4{color:var(--text);font-size:17px}
+
+/* ---------- Tiroir / modale ---------- */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(4px);z-index:50;display:none;
+  align-items:flex-end;justify-content:center}
+.overlay.open{display:flex}
+.sheet{width:min(560px,100%);max-height:92dvh;overflow:auto;background:var(--surface-solid);border:1px solid var(--border);
+  border-radius:24px 24px 0 0;padding:20px 22px calc(24px + env(safe-area-inset-bottom));animation:up .28s ease;box-shadow:var(--shadow)}
+@media(min-width:700px){.overlay{align-items:center}.sheet{border-radius:24px}}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.grab{width:44px;height:5px;border-radius:9px;background:var(--border-soft);margin:-8px auto 14px}
+.sheet h2{font-size:20px;margin-bottom:4px}
+.sheet .sub{color:var(--text-dim);margin-bottom:16px}
+.sheet-top{display:flex;gap:16px;margin-bottom:16px}
+.sheet-top .cover{width:96px}
+.field{margin:14px 0}
+.field label{display:block;font-size:13px;font-weight:700;color:var(--text-dim);margin-bottom:6px}
+.field input[type=text],.field input[type=number],.field select{width:100%;height:46px;border-radius:12px;
+  border:1px solid var(--border-soft);background:var(--surface-2);padding:0 12px;outline:0;color:var(--text);font-size:16px}
+.field input:focus{border-color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent);height:34px}
+.row-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.row-btns .btn{flex:1;justify-content:center}
+.big-pct{font-size:36px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:8px 14px;border-radius:99px;border:1px solid var(--border-soft);background:var(--surface-2);font-weight:600;min-height:40px}
+.chip:active{background:var(--accent);color:var(--accent-ink)}
+
+/* ---------- Toast ---------- */
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:var(--accent);color:var(--accent-ink);
+  padding:12px 20px;border-radius:99px;font-weight:700;opacity:0;pointer-events:none;transition:.3s;z-index:90}
+.toast.show{opacity:1;transform:translateX(-50%)}
+
+/* ---------- Navigation basse (mobile) ---------- */
+.bottomnav{display:none}
+
+/* ==========================================================
+   3. RESPONSIVE
+   ========================================================== */
+@media(max-width:1180px){
+  :root{--side-w:84px}
+  .brand{justify-content:center;padding:16px 0;font-size:0}
+  .brand::before{content:"O";font-size:26px;color:var(--accent)}
+  .brand button,.nav-item span.lbl,.nav-item .count,.nav-title,.nav-search kbd,.side-ver,.side-foot .circ:not(.user){display:none}
+  .nav-item{justify-content:center;padding:0}
+  .side-foot{justify-content:center}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .card.span3{grid-column:span 2}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:820px){
+  body{overflow:auto}
+  .app{display:block;height:auto;padding:10px 10px 0}
+  .sidebar{display:none}
+  .main{overflow:visible;padding:0 2px 110px}
+  .grid{grid-template-columns:1fr}
+  .card.span2,.card.span3{grid-column:auto}
+  .two{grid-template-columns:1fr}
+  .head-actions{width:100%;margin-left:0}
+  .searchbox{flex:1;min-width:0}
+  .bottomnav{display:flex;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:40;
+    background:var(--surface-solid);border:1px solid var(--border);border-radius:22px;padding:6px;box-shadow:var(--shadow)}
+  .bottomnav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:54px;justify-content:center;
+    font-size:11px;font-weight:600;color:var(--text-dim);border-radius:16px}
+  .bottomnav button.active{color:var(--accent);background:rgba(25,211,176,.12)}
+  .reading-hero .cover{width:104px}
+}
+</style>
 </head>
+
 <body>
-  <div class="container">
+<div class="app">
 
-    <div class="date-label" id="date-jour"></div>
-    <h1>Mon Bookshelf 2027</h1>
-    <p class="subtitle" id="salutation"></p>
-    <p class="quote">Un peu de lumière, une tasse de thé, et une histoire qu'on ne veut pas finir.</p>
+  <!-- ================= BARRE LATÉRALE ================= -->
+  <aside class="sidebar">
+    <div class="brand"><span>Book<b>Orbit</b></span><button aria-label="Replier"><i data-lucide="panel-left"></i></button></div>
+    <div class="side-scroll">
+      <button class="nav-item nav-search" data-go="search"><i data-lucide="search"></i><span class="lbl">Rechercher</span><kbd>Ctrl K</kbd></button>
+      <button class="nav-item active" data-go="home"><i data-lucide="layout-dashboard"></i><span class="lbl">Tableau de bord</span></button>
 
-    <nav class="tabs">
-      <a class="tab active" href="index.html">Tableau de bord</a>
-      <a class="tab" href="livres.html">Bibliothèque</a>
-      <a class="tab" href="finance.html">Finance</a>
-    </nav>
-
-    <div class="card">
-      <h2>Ton objectif 2027</h2>
-      <p>Pourcentage atteint : <strong id="pct-objectif">0 %</strong></p>
-    </div>
-
-    <div class="stats">
-      <div class="stat">
-        <div class="stat-value" id="stat-livres">0</div>
-        <div class="stat-label">Livres terminés</div>
+      <div class="nav-group">
+        <div class="nav-title"><span>Parcourir</span><i data-lucide="chevron-down"></i></div>
+        <button class="nav-item" data-go="authors"><i data-lucide="users"></i><span class="lbl">Auteurs</span><span class="count" id="c-auteurs">0</span></button>
+        <button class="nav-item" data-go="series"><i data-lucide="library"></i><span class="lbl">Séries</span><span class="count" id="c-series">0</span></button>
       </div>
-      <div class="stat">
-        <div class="stat-value" id="stat-pages">0</div>
-        <div class="stat-label">Pages lues</div>
+      <div class="nav-group">
+        <div class="nav-title"><span>Bibliothèques</span><i data-lucide="chevron-down"></i></div>
+        <button class="nav-item" data-go="lib" data-f="Audio"><i data-lucide="headphones"></i><span class="lbl">Livres audio</span><span class="count" id="c-audio">0</span></button>
+        <button class="nav-item" data-go="lib" data-f="EPUB"><i data-lucide="book-open"></i><span class="lbl">Livres</span><span class="count" id="c-epub">0</span></button>
+        <button class="nav-item" data-go="lib" data-f="Manga"><i data-lucide="book-marked"></i><span class="lbl">Mangas</span><span class="count" id="c-manga">0</span></button>
+        <button class="nav-item" data-go="lib" data-f="Papier"><i data-lucide="book"></i><span class="lbl">Papier</span><span class="count" id="c-papier">0</span></button>
       </div>
-      <div class="stat">
-        <div class="stat-value" id="stat-depense">0 €</div>
-        <div class="stat-label">Dépensé en livres</div>
+      <div class="nav-group">
+        <div class="nav-title"><span>Listes intelligentes</span><i data-lucide="plus"></i></div>
+        <button class="nav-item" data-go="soon"><i data-lucide="wand-2"></i><span class="lbl">Fantasy</span><span class="count">17</span></button>
+        <button class="nav-item" data-go="soon"><i data-lucide="heart"></i><span class="lbl">Romance</span><span class="count">9</span></button>
+        <button class="nav-item" data-go="soon"><i data-lucide="flask-conical"></i><span class="lbl">Sci-Fi</span><span class="count">19</span></button>
       </div>
     </div>
-
-    <div class="card" style="margin-top:20px">
-      <h2>To-do</h2>
-      <input id="todo-input" placeholder="Nouvelle tâche">
-      <button id="todo-add">Ajouter</button>
-      <ul class="todo-list" id="todo-liste"></ul>
+    <div class="side-foot">
+      <button class="circ user" aria-label="Profil">O</button>
+      <button class="circ" id="btnAide" aria-label="Aide"><i data-lucide="help-circle"></i></button>
+      <button class="circ" id="btnTheme" aria-label="Thème"><i data-lucide="palette"></i></button>
+      <button class="circ" id="btnData" aria-label="Données"><i data-lucide="settings"></i></button>
     </div>
+    <div class="side-ver"><i data-lucide="star"></i><span>Démo locale · v1.0</span></div>
+  </aside>
 
-  </div>
+  <!-- ================= CONTENU ================= -->
+  <main class="main" id="main">
+    <p class="demo-note">Démo locale : parcourez, lisez et suivez votre progression. Vos données restent sur cet appareil.</p>
 
-  <script src="accueil.js"></script>
-</body>
-</html>
+    <header class="head">
+      <div class="head-ico"><i data-lucide="sparkles"></i></div>
+      <div>
+        <div class="eyebrow">TABLEAU DE BORD</div>
+        <h1>Bonjour, <span>Orbitron</span></h1>
+      </div>
+      <div class="head-actions">
+        <label class="searchbox"><i data-lucide="search"></i><input id="q" type="search" placeholder="Rechercher un livre, un auteur…"></label>
+        <button class="btn primary" id="btnAdd"><i data-lucide="plus"></i>Ajouter</button>
+      </div>
+    </header>
+
+    <!-- Cartes d'activité -->
+    <section class="kpis" id="kpis"></section>
+
+    <!-- Rangée 1 -->
+    <section class="grid">
+      <article class="card" id="cardReading"></article>
+      <article class="card quote" id="cardQuote"></article>
+      <article class="card" id="cardStreak"></article>
+    </section>
+
+    <!-- Rangée 2 -->
+    <section class="grid">
+      <article class="card" id="cardAuthors"></article>
+      <article class="card" id="cardDefi"></article>
+      <article class="card series" id="cardSeries"></article>
+    </section>
+
+    <!-- Rails -->
+    <section class="two">
+      <article class="card">
+        <div class="card-h"><i data-lucide="compass"></i>Découvrez quelque chose de nouveau<span class="right link" data-go="lib">Tout voir</span></div>
+        <div class="rail" id="railDiscover"></div>
+      </article>
+      <article class="card">
+        <div class="card-h"><i data-lucide="sparkles"></i>Ajouté récemment<span class="right link" data-go="lib">Tout voir</span></div>
+        <div class="rail" id="railRecent"></div>
+      </article>
+    </section>
+
+    <section class="card" style="margin-bottom:16px">
+      <div class="card-h"><i data-lucide="book-open"></i>Poursuivre la lecture<span class="right link" data-go="lib">Tout voir</span></div>
+      <div class="rail" id="railReading"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-h"><i data-lucide="headphones"></i>Poursuivre l'écoute<span class="right link" data-go="lib">Tout voir</span></div>
+      <div class="rail audio" id="railAudio"></div>
+    </section>
+  </main>
+</div>
+
+<!-- Navigation basse (mobile) -->
+<nav class="bottomnav" id="bottomnav">
+  <button class="active" data-go="home"><i data-lucide="layout-dashboard"></i>Accueil</button>
+  <button data-go="lib"><i data-lucide="book-open"></i>Livres</button>
+  <button data-go="series"><i data-lucide="library"></i>Séries</button>
+  <button data-go="search"><i data-lucide="search"></i>Chercher</button>
+  <button id="btnDataM"><i data-lucide="settings"></i>Réglages</button>
+</nav>
+
+<!-- Modale générique -->
+<div class="overlay" id="overlay"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ==========================================================
+   4. LOGIQUE JS
+   ========================================================== */
+(() => {
+'use strict';
+const CLE = 'bookorbit_hub_v1';
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+
+/* ---------- Couvertures SVG factices (aucun réseau) ---------- */
+const PALETTES = [
+  ['#0b3a4a','#e9c46a'],['#6b1f2a','#f4d9a8'],['#1b1b3a','#f77f00'],['#2d6a4f','#d8f3dc'],
+  ['#7b2cbf','#ffd6ff'],['#14213d','#fca311'],['#3a0ca3','#4cc9f0'],['#bc4749','#f2e8cf'],
+  ['#264653','#2a9d8f'],['#5f0f40','#fb8b24']
+];
+function couvertureSVG(titre, auteur, i, audio=false){
+  const [a,b] = PALETTES[i % PALETTES.length];
+  const mots = titre.split(' ');
+  const l1 = mots.slice(0, Math.ceil(mots.length/2)).join(' ');
+  const l2 = mots.slice(Math.ceil(mots.length/2)).join(' ');
+  const h = audio ? 100 : 150, w = 100;
+  const motif = i%3===0 ? `<circle cx="70" cy="${h*0.62}" r="26" fill="${b}" opacity=".18"/>`
+    : i%3===1 ? `<polygon points="0,${h} 60,${h*0.6} 100,${h}" fill="${b}" opacity=".16"/>`
+    : `<rect x="12" y="${h*0.58}" width="76" height="3" fill="${b}" opacity=".5"/><rect x="12" y="${h*0.64}" width="50" height="3" fill="${b}" opacity=".35"/>`;
+  return `<svg class="art" viewBox="0 0 \${w} ${h}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <defs><linearGradient id="g${i}${audio?'a':''}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient></defs>
+    <rect width="${w}" height="${h}" fill="url(#g${i}${audio?'a':''})"/>${motif}
+    <text x="50" y="${h*0.28}" text-anchor="middle" font-family="Georgia,serif" font-size="11" font-weight="700" fill="${b}">${esc(l1)}</text>
+    <text x="50" y="${h*0.28+13}" text-anchor="middle" font-family="Georgia,serif" font-size="11" font-weight="700" fill="${b}">${esc(l2)}</text>
+    <text x="50" y="${h-8}" text-anchor="middle" font-family="Inter,sans-serif" font-size="5.5" fill="#fff" opacity=".8" letter-spacing=".6">${esc(auteur.toUpperCase())}</text>
+  </svg>`;
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&','<':'<','>':'>','"':'"',"'":'''}[c]))}
+
+/* ---------- Données d'exemple ---------- */
+const aujourdhui = new Date();
+const iso = d => d.toISOString().slice(0,10);
+const jMoins = n => { const d=new Date(); d.setDate(d.getDate()-n); return iso(d); };
+
+function donneesExemple(){
+  const L = (id,titre,auteur,format,total,lu,statut,extra={}) => ({id,titre,auteur,format,total,lu,statut,serie:null,tome:null,ajoute:jMoins(extra.ajoutJ??30),fini:extra.fini||null,prix:extra.prix||0,note:extra.note||0,...extra});
+  return {
+    version:1,
+    objectifAnnuel:24,
+    jours:Array.from({length:100},(_,i)=>i<8?0:(Math.random()>.12?(Math.random()>.6?3:Math.random()>.5?2:1):0)).reverse(),
+    livres:[
+      L(1,'The Great Gatsby','F. Scott Fitzgerald','EPUB',218,150,'en_cours',{ajoutJ:12,prix:6.9}),
+      L(2,'Le Comte de Monte-Cristo','Alexandre Dumas','Papier',1312,420,'en_cours',{ajoutJ:40,prix:12.5}),
+      L(3,'Dune','Frank Herbert','Audio',100,35,'en_cours',{ajoutJ:20,prix:0,unite:'h'}),
+      L(4,'One Piece – Tome 12','Eiichiro Oda','Manga',192,60,'en_cours',{ajoutJ:5,prix:7.2,serie:'One Piece',tome:12,serieTotal:110}),
+      L(5,'Moby Dick','Herman Melville','Audio',24,6,'en_cours',{ajoutJ:60,unite:'h'}),
+      L(6,'The King in Yellow','Robert W. Chambers','EPUB',180,40,'en_cours',{ajoutJ:3}),
+      L(7,'Black Beauty','Anna Sewell','Audio',9,0,'a_lire',{ajoutJ:2,unite:'h'}),
+      L(8,'Les Misérables','Victor Hugo','Papier',1900,1900,'lu',{ajoutJ:70,fini:jMoins(6),prix:15,note:5}),
+      L(9,'Fruits Basket – Tome 3','Natsuki Takaya','Manga',200,200,'lu',{ajoutJ:30,fini:jMoins(3),prix:7.5,note:4,serie:'Fruits Basket',tome:3,serieTotal:23}),
+      L(10,'Strange Case of Dr Jekyll','R. L. Stevenson','EPUB',140,140,'lu',{ajoutJ:50,fini:jMoins(12),prix:3.5,note:4}),
+      L(11,'Star Born','Andre Norton','Audio',8,3,'en_cours',{ajoutJ:9,unite:'h'}),
+      L(12,'Mary of Burgundy','G. P. R. James','EPUB',320,0,'a_lire',{ajoutJ:1}),
+      L(13,'The Mercury','Eleanor M. Ingram','EPUB',280,0,'a_lire',{ajoutJ:4}),
+      L(14,'Dead Man’s Plack','W. H. Hudson','EPUB',210,0,'a_lire',{ajoutJ:7}),
+    ],
+    citations:[
+      {texte:"Dans mes jeunes années, mon père me donna un conseil que je n'ai cessé de retourner dans mon esprit.",livre:'The Great Gatsby',chapitre:'Chapitre I'},
+      {texte:"Il faut toujours continuer d'avancer, même d'un seul chapitre, même d'une seule page.",livre:'Le Comte de Monte-Cristo',chapitre:'Chapitre XI'},
+      {texte:"Il n'y a pas de meilleure frégate qu'un livre pour nous emporter vers des terres lointaines.",livre:'Moby Dick',chapitre:'Chapitre III'},
+    ],
+    qIndex:0, hero:0, theme:'dark'
+  };
+}
+
+let S = charger();
+function charger(){
+  try{ const r = localStorage.getItem(CLE); if(r) return JSON.parse(r); }catch(e){}
+  const d = donneesExemple(); localStorage.setItem(CLE, JSON.stringify(d)); return d;
+}
+function sauver(){ localStorage.setItem(CLE, JSON.stringify(S)); }
+
+/* ---------- Outils ---------- */
+const unite = l => l.format==='Audio' ? 'h' : l.format==='Manga' ? 'p.' : 'p.';
+const pct = l => l.total ? Math.min(100, Math.round(l.lu / l.total * 100)) : 0;
+const enCours = () => S.livres.filter(l => l.statut==='en_cours');
+const toast = m => { const t= $ ('#toast'); t.textContent=m; t.classList.add('show'); clearTimeout(toast.t); toast.t=setTimeout(()=>t.classList.remove('show'),1800); };
+const eur = n => n.toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
+function coverHTML(l, i, opts={}){
+  const audio = l.format==='Audio';
+  const bar = opts.bar!==false && l.statut==='en_cours' ? `<div class="bar"><i style="width: $ {pct(l)}%"></i></div>` : '';
+  const fmt = opts.fmt ? `<span class="fmt">${esc(l.format)}</span>` : '';
+  return `<div class="cover" style="${audio?'aspect-ratio:1/1':''}">${couvertureSVG(l.titre,l.auteur,l.id,audio)}${fmt}${bar}</div>`;
+}
+
+/* ---------- Rendu ---------- */
+function rendre(){
+  document.documentElement.dataset.theme = S.theme;
+  rendreKPI(); rendreLecture(); rendreCitation(); rendreSerie();
+  rendreAuteurs(); rendreDefi(); rendreSeries(); rendreRails(); rendreCompteurs();
+  if(window.lucide) lucide.createIcons();
+}
+
+function rendreCompteurs(){
+  const n = f => S.livres.filter(l=>l.format===f).length;
+  $('#c-audio').textContent=n('Audio'); $('#c-epub').textContent=n('EPUB');
+  $('#c-manga').textContent=n('Manga'); $('#c-papier').textContent=n('Papier');
+  $('#c-auteurs').textContent=new Set(S.livres.map(l=>l.auteur)).size;
+  $('#c-series').textContent=new Set(S.livres.filter(l=>l.serie).map(l=>l.serie)).size;
+}
+
+function rendreKPI(){
+  const mois = iso(aujourdhui).slice(0,7);
+  const lusMois = S.livres.filter(l=>l.statut==='lu' && (l.fini||'').startsWith(mois));
+  const lusAn = S.livres.filter(l=>l.statut==='lu' && (l.fini||'').startsWith(String(aujourdhui.getFullYear()))).length;
+  const pages = S.livres.filter(l=>l.format!=='Audio').reduce((a,l)=>a+(l.statut==='lu'?l.total:l.lu),0);
+  const heures = S.livres.filter(l=>l.format==='Audio').reduce((a,l)=>a+l.lu,0);
+  const depenses = S.livres.filter(l=>(l.ajoute||'').startsWith(mois)).reduce((a,l)=>a+(l.prix||0),0);
+  const p = Math.min(100, Math.round(lusAn / S.objectifAnnuel * 100));
+   $ ('#kpis').innerHTML = `
+    <div class="kpi"><div class="lab"><i data-lucide="check-circle-2"></i>Lus ce mois-ci</div><div class="val"> $ {lusMois.length}</div><div class="sub">livres terminés</div></div>
+    <div class="kpi"><div class="lab"><i data-lucide="file-text"></i>Pages · Heures écoutées</div><div class="val">${pages.toLocaleString('fr-FR')} <small style="font-size:14px;color:var(--text-dim)">p.</small> · ${heures}<small style="font-size:14px;color:var(--text-dim)">h</small></div><div class="sub">cumul en cours</div></div>
+    <div class="kpi"><div class="lab"><i data-lucide="target"></i>Objectif annuel</div><div class="val">${lusAn}<small style="font-size:16px;color:var(--text-dim)"> / ${S.objectifAnnuel}</small></div><div class="progress"><i style="width:${p}%"></i></div></div>
+    <div class="kpi"><div class="lab"><i data-lucide="wallet"></i>Dépenses du mois</div><div class="val">${eur(depenses)}</div><div class="sub">achats de livres</div></div>`;
+}
+
+function rendreLecture(){
+  const liste = enCours(); const c = $('#cardReading');
+  if(!liste.length){
+    c.innerHTML = `<div class="card-h"><i data-lucide="book-open"></i>Lecture en cours</div>
+      <div class="empty"><div class="ico"><i data-lucide="book-plus"></i></div><h4>Aucune lecture en cours</h4><p>Commencez un livre de votre bibliothèque pour le suivre ici.</p><button class="btn primary" id="emptyAdd"><i data-lucide="plus"></i>Ajouter un livre</button></div>`;
+     $ ('#emptyAdd').onclick = ouvrirAjout; return;
+  }
+  S.hero = ((S.hero % liste.length) + liste.length) % liste.length;
+  const l = liste[S.hero];
+  const restant = l.total - l.lu;
+  c.innerHTML = `
+    <div class="card-h"><i data-lucide="book-open"></i>Lecture en cours
+      <div class="pager"><button id="prevH" aria-label="Précédent"><i data-lucide="chevron-left"></i></button><span class="num"> $ {S.hero+1} sur ${liste.length}</span><button id="nextH" aria-label="Suivant"><i data-lucide="chevron-right"></i></button></div></div>
+    <div class="reading-hero">
+      <div data-open="${l.id}" style="cursor:pointer">${coverHTML(l,0,{bar:false})}</div>
+      <div class="rh-info">
+        <h3>${esc(l.titre)}</h3><div class="author">${esc(l.auteur)}</div>
+        <div class="rh-stat num">${pct(l)} %<small>${restant} ${unite(l)} restant${restant>1&&unite(l)!=='h'?'':''}</small></div>
+        <div class="progress"><i style="width:${pct(l)}%"></i></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn primary sm" data-upd="${l.id}"><i data-lucide="play"></i>Continuer</button>
+          <button class="btn sm" data-read="${l.id}"><i data-lucide="check"></i>Lu</button>
+        </div>
+      </div>
+    </div>`;
+  $('#prevH').onclick = ()=>{S.hero--;sauver();rendreLecture();lucide.createIcons();};
+  $('#nextH').onclick = ()=>{S.hero++;sauver();rendreLecture();lucide.createIcons();};
+}
+
+function rendreCitation(){
+  const q = S.citations[S.qIndex % S.citations.length];
+  const l = S.livres.find(x=>x.titre===q.livre) || S.livres[0];
+  $('#cardQuote').innerHTML = `
+    <div class="card-h"><i data-lucide="feather"></i>Le moment fort de la journée<button class="right" id="refQ" aria-label="Changer"><i data-lucide="refresh-cw"></i></button></div>
+    <p class="quote-t">« ${esc(q.texte)} »</p>
+    <div class="quote-src">${coverHTML(l,0,{bar:false})}<div><b>${esc(q.livre)}</b><span>${esc(q.chapitre)}</span></div></div>`;
+  $('#refQ').onclick = ()=>{S.qIndex++;sauver();rendreCitation();lucide.createIcons();};
+}
+
+function rendreSerie(){
+  const cases = S.jours.slice(-100);
+  const serie = (()=>{let n=0;for(let i=S.jours.length-1;i>=0;i--){if(S.jours[i]>0)n++;else if(i===S.jours.length-1)

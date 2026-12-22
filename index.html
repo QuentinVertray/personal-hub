@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mon hub</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="menu">
+    <a href="index.html" class="actif">Accueil</a>
+    <a href="livres.html">Livres</a>
+    <a href="finance.html">Finance</a>
+  </nav>
+
+  <main>
+    <h1>Accueil</h1>
+
+    <section class="stats">
+      <div class="carte"><span id="stat-livres">0</span><p>Livres lus en 2027</p></div>
+      <div class="carte"><span id="stat-pages">0</span><p>Pages lues</p></div>
+      <div class="carte"><span id="stat-depense-livres">0 €</span><p>Dépensé en livres</p></div>
+      <div class="carte"><span id="stat-depense-mois">0 €</span><p>Dépenses ce mois-ci</p></div>
+    </section>
+
+    <section>
+      <h2>To-do</h2>
+      <form id="form-todo">
+        <input type="text" id="todo-texte" placeholder="Nouvelle tâche" required>
+        <button type="submit">Ajouter</button>
+      </form>
+      <ul id="liste-todo" class="liste"></ul>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

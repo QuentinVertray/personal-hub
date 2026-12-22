@@ -117,3 +117,6 @@ th, td {
   padding: 8px;
   border-bottom: 1px solid #e5e8ef;
 }
+
+.todo li { display: flex; justify-content: space-between; align-items: center; margin: 6px 0; }
+.todo .fait { text-decoration: line-through; opacity: 0.6; }

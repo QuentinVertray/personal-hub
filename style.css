@@ -1,0 +1,119 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: #f4f6fa;
+  color: #1d2433;
+}
+
+.menu {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  background: #1d2433;
+}
+
+.menu a {
+  color: #fff;
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+}
+
+.menu a.actif {
+  background: #3b82f6;
+}
+
+main {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+section {
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+h1 {
+  font-size: 1.6rem;
+}
+
+h2 {
+  font-size: 1.2rem;
+  margin-top: 0;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ligne {
+  display: flex;
+  gap: 10px;
+}
+
+.ligne > * {
+  flex: 1;
+}
+
+input, select, button {
+  font-size: 1rem;
+  padding: 10px;
+  border: 1px solid #cdd3e0;
+  border-radius: 8px;
+}
+
+button {
+  background: #3b82f6;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.carte {
+  background: #eef4ff;
+  border-radius: 10px;
+  padding: 16px;
+  text-align: center;
+}
+
+.carte span {
+  font-size: 1.6rem;
+  font-weight: bold;
+}
+
+.carte p {
+  margin: 4px 0 0;
+  color: #555;
+}
+
+.liste {
+  list-style: none;
+  padding: 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  text-align: left;
+  padding: 8px;
+  border-bottom: 1px solid #e5e8ef;
+}

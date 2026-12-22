@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finance - Mon hub</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="menu">
+    <a href="index.html">Accueil</a>
+    <a href="livres.html">Livres</a>
+    <a href="finance.html" class="actif">Finance</a>
+  </nav>
+
+  <main>
+    <h1>Finance 2027</h1>
+
+    <section>
+      <h2>Ajouter une dépense</h2>
+      <form id="form-depense">
+        <input type="text" id="depense-libelle" placeholder="Libellé" required>
+        <div class="ligne">
+          <input type="number" id="depense-montant" placeholder="Montant (€)" min="0" step="0.01" required>
+          <input type="date" id="depense-date" required>
+        </div>
+        <select id="depense-categorie">
+          <option>Livres</option>
+          <option>Alimentation</option>
+          <option>Transport</option>
+          <option>Loisirs</option>
+          <option>Autre</option>
+        </select>
+        <button type="submit">Ajouter</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>Total : <span id="total-depenses">0 €</span></h2>
+      <table>
+        <thead>
+          <tr><th>Date</th><th>Libellé</th><th>Catégorie</th><th>Montant</th><th></th></tr>
+        </thead>
+        <tbody id="liste-depenses"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
